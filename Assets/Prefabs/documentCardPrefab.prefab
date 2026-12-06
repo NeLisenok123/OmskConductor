@@ -96,9 +96,9 @@ MonoBehaviour:
   - docId: ticket
     sprite: {fileID: -5180009381836573806, guid: f7e3e04091aae8342994c48b1b55a373, type: 3}
   - docId: school_proof
-    sprite: {fileID: 251054077077131980, guid: c4174c335267e9a45a404c5d165b3b7b, type: 3}
+    sprite: {fileID: 497296153939966417, guid: 97ef7364df0921e4d9abf55f31fe5ad1, type: 3}
   - docId: unic_proof
-    sprite: {fileID: -6828052531444071047, guid: cfd95a6c9ea90cb4ca8d8450a078e3f1, type: 3}
+    sprite: {fileID: 7463205812768500261, guid: e1767854de393fb4ea3aecd59e676f59, type: 3}
   - docId: bank_card
     sprite: {fileID: -59038543904731261, guid: 0955175740cb19747a32a9503f562e95, type: 3}
 --- !u!114 &2875773555425277762

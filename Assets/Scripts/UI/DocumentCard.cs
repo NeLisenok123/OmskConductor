@@ -8,8 +8,8 @@ public class DocumentCard : MonoBehaviour
     [System.Serializable]
     public class DocSprite
     {
-        public string docId;   // "school_omka", "ticket", "id_card"
-        public Sprite sprite;  // соответствующая PNG
+        public string docId;   // "school_omka", "ticket"
+        public Sprite sprite; 
     }
 
     public DocSprite[] docSprites;

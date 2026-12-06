@@ -9,6 +9,7 @@ public class PassengerScreen : MonoBehaviour
     public TMP_Text passengerLineText;
     public Transform docsArea;
     public GameObject documentCardPrefab;
+    public UnityEngine.UI.Image passengerPhotoImage; 
 
     [Header("Action buttons")]
     public Button btnPass;
@@ -27,6 +28,12 @@ public class PassengerScreen : MonoBehaviour
 
     private void Awake()
     {
+        btnPass.onClick.RemoveAllListeners();
+        btnPay.onClick.RemoveAllListeners();
+        btnFine.onClick.RemoveAllListeners();
+        btnAsk.onClick.RemoveAllListeners();
+        if (btnContinue != null) btnContinue.onClick.RemoveAllListeners();
+
         btnPass.onClick.AddListener(() => OnAction("pass"));
         btnPay.onClick.AddListener(() => OnAction("pay"));
         btnFine.onClick.AddListener(() => OnAction("fine"));
@@ -39,7 +46,7 @@ public class PassengerScreen : MonoBehaviour
 
     public void Show(Passenger p)
     {
-        if (hudRoot != null) hudRoot.SetActive(false); // Скрываем HUD
+        if (hudRoot != null) hudRoot.SetActive(false); 
 
         currentPassenger = p;
         idCardSpawned = false;
@@ -53,7 +60,12 @@ public class PassengerScreen : MonoBehaviour
         passengerNameText.text = p.passengerName;
         passengerLineText.text = p.line;
 
-        // Очистка старых карточек
+        if (passengerPhotoImage != null)
+        {
+            passengerPhotoImage.sprite = p.passengerPhoto;
+            passengerPhotoImage.gameObject.SetActive(p.passengerPhoto != null); 
+        }
+
         foreach (Transform child in docsArea)
         {
             if (child != null)
@@ -99,7 +111,6 @@ public class PassengerScreen : MonoBehaviour
 
         if (currentPassenger.hasIdCard && !idCardSpawned)
         {
-            // Берем id из пассажира. Если пусто, используем "id_card" как запасной вариант
             string docIdToSpawn = string.IsNullOrEmpty(currentPassenger.idCardDocId) 
                 ? "id_card" 
                 : currentPassenger.idCardDocId;
@@ -119,10 +130,10 @@ public class PassengerScreen : MonoBehaviour
 
     private void OnAction(string action)
     {
-        if (waitingContinue) return;
-
+        if (waitingContinue || currentPassenger == null || currentPassenger.isChecked) return;
+        
         waitingContinue = true;
-
+        
         passengerLineText.text = GetActionReply(action);
         GameManager.Instance.OnActionChosen(action, currentPassenger);
 
